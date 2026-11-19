@@ -1,0 +1,25 @@
+topic: "雑学・豆知識"
+language: "日本語"
+# Geminiへ伝える目安の尺（秒）。実際の動画の長さは生成された音声の長さで決まります。
+target_seconds: 24
+video_prompt_language: "English"
+
+# 先頭から順に試します。キーで使えないモデル(400/403/404)は次へ、無料枠超過(429)は停止。
+# モデルIDは Google 側で変わるため、初回に `python scripts/check_gemini.py` で確認してください。
+gemini_models:
+  - "gemini-2.5-flash-lite"
+  - "gemini-3.5-flash-lite"
+
+hf_space_id: "kaidjuric/cogvideox-5b-text-to-video"
+hf_num_inference_steps: 30
+hf_num_frames: 49
+hf_guidance_scale: 6.0
+
+# private / unlisted / public。まず private で確認してください。
+youtube_privacy_status: "private"
+youtube_category_id: "27"
+# AI生成コンテンツの開示（YouTube「改変または合成コンテンツ」）。AI動画ではtrueのまま。
+youtube_contains_synthetic_media: true
+
+voice: "ja-JP-NanamiNeural"
+caption_max_chars: 15
